@@ -19,16 +19,16 @@ ENSG00000228449	ENSG00000228449	1	179070798	0.947	1.207	0.731	0.845
 ```
 
 The columns correspond to the following data:
-* GENE: Gene name
-* GENE_SYMBOL: Gene symbol (can be identical to gene name)
-* CHR: Chromosome number of gene
-* GENE_COORD: Chromosomal coordinate of gene midpoint. 
-* 5th column onwards: Gene expression values with column name corresponding to sample name
+1. `GENE`: Gene name
+2. `GENE_SYMBOL`: Gene symbol (can be identical to gene name)
+3. `CHR`: Chromosome number of gene
+4. `GENE_COORD`: Chromosomal coordinate of gene midpoint. 
+5. 5th column onwards: Gene expression values with column name corresponding to sample name
 
 To specify these columns by index, set the `--columns [COLUMNS]` argument with 1-based column indices (separated by commas, e.g. `1,2,3,4,5`) of the five columns in the order listed above. If `--columns` is not set, then MESC will assume that the first four columns of the matrix correspond to the four columns listed above, while the 5th column onward corresponds to expression levels with column names as sample names. 
 
 
-**3**. `--bfile [BFILE]` specifies the prefix for the genotype file in PLINK .bed/.bim/.fam format. PLINK will append .bed/.bim/.fam to the file prefix. The genotype names in the .fam file must match the sample names in the columns of the gene expression matrix. Alternatively, if the genotypes are split across chromosomes, then `--bfile-chr` can be specified instead of `--bfile`, in which the chromosome number will appended to the end of the file prefix. If the chromosome number is in the middle of the filename, you can tell MESC where to insert the chromosome number by using an @ symbol. Note that this is the same convention as used by [LD Score Regression](https://github.com/bulik/ldsc) for reading files split across chromosomes.
+**3**. `--bfile [BFILE]` specifies the prefix for the genotype file in PLINK .bed/.bim/.fam format. PLINK will append .bed/.bim/.fam to the file prefix. The genotype names in the .fam file must match the sample names in the column header of the gene expression matrix. Alternatively, if the genotypes are split across chromosomes, then `--bfile-chr` can be specified instead of `--bfile`, in which the chromosome number will appended to the end of the file prefix. If the chromosome number is in the middle of the filename, you can tell MESC where to insert the chromosome number by using an @ symbol. Note that this is the same convention as used by [LD Score Regression](https://github.com/bulik/ldsc) for reading files split across chromosomes.
 
 Example 1: `--bfile-chr bfile_prefix` will read bfile_prefix1[.bed/.bim/.fam] ... bfile_prefix22[.bed/.bim/.fam]
 
@@ -57,14 +57,14 @@ ENSG00000173614	NMNAT1	10024522	rs60132751	1	10001401	11496	-4.4014
 ```
 
 The columns correspond to the following data:
-* GENE: Gene name
-* GENE_SYMBOL: Gene symbol (can be identical to gene name)
-* GENE_COORD: Chromosomal coordinate of gene midpoint. 
-* SNP: SNP ID
-* CHR: Chromosome number of SNP
-* SNP_COORD: Chromosomal coordinate of SNP
-* N: Sample size of eQTL study (may differ by SNP)
-* Z: eQTL Z-score
+1. `GENE`: Gene name
+2. `GENE_SYMBOL`: Gene symbol (can be identical to gene name)
+3. `GENE_COORD`: Chromosomal coordinate of gene midpoint. 
+4. `SNP`: SNP ID
+5. `CHR`: Chromosome number of SNP
+6. `SNP_COORD`: Chromosomal coordinate of SNP
+7. `N`: Sample size of eQTL study (may differ by SNP)
+8. `Z`: eQTL Z-score
 
 To specify these columns by index, set the `--columns [COLUMNS]` argument with 1-based column indices (separated by commas, e.g. `1,2,3,4,5,6,7,8`) of the eight columns in the order listed above. If `--columns` is not set, then MESC will assume that the first eight columns of the matrix correspond to the eight columns listed above in that exact order.
 
