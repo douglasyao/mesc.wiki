@@ -3,7 +3,7 @@ Here, we describe how to estimate expression-mediated heritability (h2med) from 
 `./run_mesc.py --h2med [SUMSTAT_FILE] --exp [EXPSCORE_PREFIX] --out [OUT]`
 
 ### Required input 
-**1**. `--h2med [SUMSTAT_FILE]` specifies the GWAS summary statistic file in [.sumstats](https://github.com/bulik/ldsc/wiki/Summary-Statistics-File-Format) file format. We recommend using the `munge_sumstats.py` script (part of [LD Score Regression](https://github.com/bulik/ldsc)) to convert to this format.
+**1**. `--h2med [SUMSTAT_FILE]` specifies the GWAS summary statistic file in [.sumstats](https://github.com/bulik/ldsc/wiki/Summary-Statistics-File-Format) file format. We recommend using the `munge_sumstats.py` script (part of [LD Score Regression](https://github.com/bulik/ldsc)) to convert summary statistics to this format.
 
 **2**. `--exp [EXPSCORE_PREFIX]` specifies the prefix for expression scores (which will be identical to the output prefix used when estimating expression scores in the previous step). Alternatively, if expression scores are split across chromosomes, then `--exp-chr` can be specified instead of `--exp`, in which chromosome number will be appended to the end of the file prefix. If the chromosome number is in the middle of the filename, you can tell MESC where to insert the chromosome number by using an @ symbol. This is the same convention as used by LD score regression for reading files split across chromosomes. 
 
@@ -32,7 +32,7 @@ h2nonmed	0.0223	0.0059	0.7422	0.1522
 h2	0.0301	0.004	1.0	0.0
 ```
 
-### `categories.h2med`
+### `.categories.h2med`
 This file contains h2med estimates partitioned over gene categories with the following 13 columns:
 1. `Gene_category`: Name of gene category
 2. `Num_genes`: Number of genes in gene category
