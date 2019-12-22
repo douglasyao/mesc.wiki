@@ -4,7 +4,7 @@ Here, we describe how to estimate expression scores from either [individual-leve
 
 The following command should be used to estimate expression scores from individual-level gene expression data:
 
-`./run_mesc.py --compute-expscore-indiv --plink-path [PLINK_PATH] --expression-matrix [EXP_MAT] --columns [COLUMNS] --bfile [BFILE] --out [EXPSCORE_OUT] --covariates [COVAR]`
+`./run_mesc.py --compute-expscore-indiv --plink-path [PLINK_PATH] --expression-matrix [EXP_MAT] --columns [COLUMNS] --bfile [BFILE] --out [EXPSCORE_PREFIX] --covariates [COVAR]`
 
 ### Required input 
 **1**. `--plink-path [PLINK_PATH]` specifies the path to the [PLINK](https://www.cog-genomics.org/plink/) executable.
@@ -34,7 +34,7 @@ Example 1: `--bfile-chr bfile_prefix` will read bfile_prefix1[.bed/.bim/.fam] ..
 
 Example 2: `--bfile-chr bfile_@_prefix` will read bfile_1_prefix[.bed/.bim/.fam] ... bfile_22_prefix[.bed/.bim/.fam]
 
-**4**. `--out [EXPSCORE_OUT]` specifies the output file prefix. If `--bfile-chr` is specified, then the chromosome number will be appended to the output name.
+**4**. `--out [EXPSCORE_PREFIX]` specifies the output file prefix. If `--bfile-chr` is specified, then the chromosome number will be appended to the output name.
 
 **5**. `--covariates [COVAR]` (Optional) gene expression covariates in the same format as input to PLINK [--covar](https://www.cog-genomics.org/plink/1.9/input#covar).
 
@@ -42,7 +42,7 @@ Example 2: `--bfile-chr bfile_@_prefix` will read bfile_1_prefix[.bed/.bim/.fam]
 
 The following command should be used to estimate expression scores from eQTL summary statistics:
 
-`./run_mesc.py --compute-expscore-sumstat --eqtl-sumstat [EQTL_SUMSTAT] --columns [COLUMNS] --out [EXPSCORE_OUT] `
+`./run_mesc.py --compute-expscore-sumstat --eqtl-sumstat [EQTL_SUMSTAT] --columns [COLUMNS] --out [EXPSCORE_PREFIX] `
 
 ### Required input 
 **1**. `--eqtl-sumstat [EQTL_SUMSTAT]` specifies the whitespace-delimited eQTL summary statistic file. An example is shown below: 
@@ -72,7 +72,7 @@ The eQTL summary statistic file must contain these columns. To specify these col
 
 **Important**: eQTL summary statistic file must be sorted by both chromosome and gene (so that eQTLs for a given gene are in a contiguous block in the file and likewise for eQTLs on a given chromosome). MESC will throw an error if the file is not sorted. 
 
-**2**. `--out [EXPSCORE_OUT]` specifies the output file prefix. If the input eQTL summary statistic file contains eQTLs on multiple chromosomes, MESC will automatically split expression scores by chromosome and append the chromosome number to the output file prefix.
+**2**. `--out [EXPSCORE_PREFIX]` specifies the output file prefix. If the input eQTL summary statistic file contains eQTLs on multiple chromosomes, MESC will automatically split expression scores by chromosome and append the chromosome number to the output file prefix.
 
 ## Output files
 Both `--compute-expscore-indiv` and `--compute-expscore-sumstat` will output the following five types of files: 
