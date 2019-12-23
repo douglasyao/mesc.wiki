@@ -4,7 +4,7 @@ Here, we describe how to estimate expression scores from either [individual-leve
 
 The following command should be used to estimate expression scores from individual-level gene expression data:
 
-`./run_mesc.py --compute-expscore-indiv --plink-path [PLINK_PATH] --expression-matrix [EXP_MAT] --columns [COLUMNS] --bfile [BFILE] --out [EXPSCORE_PREFIX] --covariates [COVAR]`
+`./run_mesc.py --compute-expscore-indiv --plink-path [PLINK_PATH] --expression-matrix [EXP_MAT] --columns [COLUMNS] --bfile [BFILE] --chr [CHR] --out [EXPSCORE_PREFIX] --covariates [COVAR]`
 
 ### Required input 
 **1**. `--plink-path [PLINK_PATH]` specifies the path to the [PLINK](https://www.cog-genomics.org/plink/) executable.
@@ -28,15 +28,15 @@ The columns correspond to the following data:
 The gene expression matrix must contain these columns. To specify these columns by index, set the `--columns [COLUMNS]` argument with 1-based column indices (separated by commas, e.g. `1,2,3,4,5`) of the five columns in the order listed above. If `--columns` is not set, then MESC will assume that the first four columns of the matrix correspond to the four columns listed above, while the 5th column onward corresponds to expression levels with column names as sample names. 
 
 
-**3**. `--bfile [BFILE]` specifies the prefix for the genotype file in PLINK .bed/.bim/.fam format. PLINK will append .bed/.bim/.fam to the file prefix. The genotype names in the .fam file must match the sample names in the column header of the gene expression matrix. Alternatively, if the genotypes are split across chromosomes, then `--bfile-chr` can be specified instead of `--bfile`, in which the chromosome number will appended to the end of the file prefix. If the chromosome number is in the middle of the filename, you can tell MESC where to insert the chromosome number by using an @ symbol. Note that this is the same convention as used by [LD Score Regression](https://github.com/bulik/ldsc) for reading files split across chromosomes.
+**3**. `--bfile [BFILE]` specifies the prefix for the genotype file in PLINK .bed/.bim/.fam format. PLINK will append .bed/.bim/.fam to the file prefix. The sample names in the .fam file must match the sample names in the column header of the gene expression matrix. 
 
-Example 1: `--bfile-chr bfile_prefix` will read bfile_prefix1[.bed/.bim/.fam] ... bfile_prefix22[.bed/.bim/.fam]
+**Important**: MESC can only estimate expression scores one chromosome at a time, so this file must contain genotypes on only one chromosome.
 
-Example 2: `--bfile-chr bfile_@_prefix` will read bfile_1_prefix[.bed/.bim/.fam] ... bfile_22_prefix[.bed/.bim/.fam]
+**4**. `--chr [CHR]` specifies the chromosome on which the input genotypes lie. 
 
-**4**. `--out [EXPSCORE_PREFIX]` specifies the output file prefix. If `--bfile-chr` is specified, then the chromosome number will be appended to the output name.
+**5**. `--out [EXPSCORE_PREFIX]` specifies the output file prefix. The chromosome number will be appended to the output name.
 
-**5**. `--covariates [COVAR]` (Optional) gene expression covariates in the same format as input to PLINK [--covar](https://www.cog-genomics.org/plink/1.9/input#covar).
+**6**. `--covariates [COVAR]` (Optional) gene expression covariates in the same format as input to PLINK [--covar](https://www.cog-genomics.org/plink/1.9/input#covar).
 
 ## <a id="sum"></a>eQTL summary statistics
 
