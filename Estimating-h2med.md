@@ -7,7 +7,7 @@ Here, we describe how to estimate expression-mediated heritability (h2med) from 
 
 **2**. `--exp [EXPSCORE_PREFIX]` specifies the prefix for expression scores (which will be identical to the output prefix used when estimating expression scores in the previous step). Alternatively, if expression scores are split across chromosomes, then `--exp-chr` can be specified instead of `--exp`, in which chromosome number will be appended to the end of the file prefix. If the chromosome number is in the middle of the filename, you can tell MESC where to insert the chromosome number by using an @ symbol. This is the same convention as used by LD score regression for reading files split across chromosomes. 
 
-Example 1: `--exp-chr expscore_prefix` will read expscore_prefix1[.expscore.gz/.gannot.gz/.G/.ave_h2cis] ... expscore_prefix22[.expscore.gz/.gannot.gz/.G/.ave_h2cis]
+Example 1: `--exp-chr expscore_prefix` will read expscore_prefix.1[.expscore.gz/.gannot.gz/.G/.ave_h2cis] ... expscore_prefix.22[.expscore.gz/.gannot.gz/.G/.ave_h2cis]
 
 Example 2: `--exp-chr expscore_@_prefix` will read expscore_1_prefix[.expscore.gz/.gannot.gz/.G/.ave_h2cis] ... expscore_22_prefix[.expscore.gz/.gannot.gz/.G/.ave_h2cis]
 
