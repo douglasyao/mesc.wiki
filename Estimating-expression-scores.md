@@ -1,10 +1,10 @@
-Here, we describe how to estimate expression scores from either [individual-level gene expression data](#ind) or from [eQTL summary statistics](#sum). In the process, we will also estimate the expression cis-heritability of each gene (using GCTA for individual-level data and and LD score regression regression for eQTL summary statistics). We highly recommend estimating expression scores from only individual-level data for small gene expression data sets (<1000 samples).
+Here, we describe how to estimate expression scores from either [individual-level gene expression data](#ind) or from [eQTL summary statistics](#sum). In the process, we will also estimate the expression cis-heritability of each gene (using GCTA for individual-level data and and LD score regression regression for eQTL summary statistics). If your expression panel contains fewer than 1000 samples, we advise estimating expression scores from individual-level data rather than eQTL summary statistics, as they will be less noisy.
 
 ## <a id="ind"></a>Individual-level gene expression data
 
 The following command should be used to estimate expression scores from individual-level gene expression data:
 
-`./run_mesc.py --compute-expscore-indiv --plink-path [PLINK_PATH] --expression-matrix [EXP_MAT] --columns [COLUMNS] --bfile [BFILE] --chr [CHR] --out [EXPSCORE_PREFIX] --covariates [COVAR] --save-estimates`
+`./run_mesc.py --compute-expscore-indiv --plink-path [PLINK_PATH] --expression-matrix [EXP_MAT] --columns [COLUMNS] --exp-bfile [EXP_BFILE] --geno-bfile [GENO_BFILE] --chr [CHR] --out [EXPSCORE_PREFIX]`
 
 ### Required input 
 **1**. `--plink-path [PLINK_PATH]` specifies the path to the [PLINK](https://www.cog-genomics.org/plink/) executable.
@@ -26,19 +26,24 @@ The columns correspond to the following data:
 
 The gene expression matrix must contain these columns. To specify these columns by index, set the `--columns [COLUMNS]` argument with 1-based column indices (separated by commas, e.g. `1,2,3,4`) of the four columns in the order listed above. If `--columns` is not set, then MESC will assume that the first three columns of the matrix correspond to the three columns listed above, while the 4th column onward corresponds to expression levels with column names as sample names. 
 
-
-**3**. `--bfile [BFILE]` specifies the prefix for the genotype file in PLINK .bed/.bim/.fam format. PLINK will append .bed/.bim/.fam to the file prefix. The sample names in the .fam file must match the sample names in the column header of the gene expression matrix. 
+**3**. `--exp-bfile [EXP_BFILE]` specifies the prefix for the genotype file for the expression samples in PLINK .bed/.bim/.fam format. PLINK will append .bed/.bim/.fam to the file prefix. The sample names in the .fam file must match the sample names in the column header of the gene expression matrix. 
 
 **Important**: MESC can only estimate expression scores one chromosome at a time, so this file must contain genotypes on only one chromosome.
 
-**4**. `--chr [CHR]` specifies the chromosome on which the input genotypes lie. 
+**4**. `--geno-bfile [GENO_BFILE]` specifies the prefix for the genotype file containing samples that are ancestry-matched to the given GWAS of interest. We recommend using [1000 Genomes Phase 3](ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502) genotypes. This option is not required if `--est-lasso-only` is set.
 
-**5**. `--out [EXPSCORE_PREFIX]` specifies the output file prefix. The chromosome number will be appended to the output name.
+**5**. `--chr [CHR]` specifies the chromosome on which the input genotypes lie. 
+
+**6**. `--out [EXPSCORE_PREFIX]` specifies the output file prefix. The chromosome number will be appended to the output name.
 
 ### Optional input
-**6**. `--covariates [COVAR]` Gene expression covariates in the same format as input to PLINK [--covar](https://www.cog-genomics.org/plink/1.9/input#covar).
+**7**. `--covariates [COVAR]` Gene expression covariates in the same format as input to PLINK [--covar](https://www.cog-genomics.org/plink/1.9/input#covar).
 
-**7**. `--save-estimates` indicates to save the eQTL effect sizes estimated from LASSO.
+**8**. `--est-lasso-only` indicates to only estimate eQTL effect sizes using LASSO and expression cis-heritability using REML without estimating expression scores. Use this option if you plan on meta-analyzing expression scores across multiple tissues/conditions.
+
+**9**. `--tmp [TMP]` indicates the directory to store temporary files (including GRMs for REML computation and cis-region genotype files for each gene). By default, this is set to `/tmp` in the same directory as the MESC files. 
+
+**10**. `--keep [KEEP]` specifies a file with SNP names to include in expression score estimations (one SNP per line). By default, we retain all Hapmap3 SNPs.
 
 ## <a id="sum"></a>eQTL summary statistics
 
