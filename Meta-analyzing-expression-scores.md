@@ -10,7 +10,7 @@ This is the exact same command as used in [Estimating expression scores](https:/
 
 ## Step 2: Meta-analyze expression scores across conditions
 
-The following command should be used to meta-analyze expression scores across conditions:
+The following command should be used to meta-analyze expression scores across conditions from the files generated from the previous step:
 
 `./meta_analyze_weights.py --input-prefixes [INPUT_LIST] --bfile [BFILE] --chr [CHR] --out [OUT]`
 
