@@ -4,7 +4,7 @@ Here, we describe how to estimate expression scores from either [individual-leve
 
 The following command should be used to estimate expression scores from individual-level gene expression data:
 
-`./run_mesc.py --compute-expscore-indiv --plink-path [PLINK_PATH] --expression-matrix [EXP_MAT] --columns [COLUMNS] --exp-bfile [EXP_BFILE] --geno-bfile [GENO_BFILE] --chr [CHR] --out [EXPSCORE_PREFIX]`
+`./run_mesc.py --compute-expscore-indiv --plink-path [PLINK_PATH] --expression-matrix [EXP_MAT] --columns [COLUMNS] --exp-bfile [EXP_BFILE] --geno-bfile [GENO_BFILE] --chr [CHR] --covariates [COVAR] --out [EXPSCORE_PREFIX]`
 
 ### Required input 
 **1**. `--plink-path [PLINK_PATH]` specifies the path to the [PLINK](https://www.cog-genomics.org/plink/) executable.
@@ -36,10 +36,10 @@ The gene expression matrix must contain these columns. To specify these columns 
 
 **6**. `--out [EXPSCORE_PREFIX]` specifies the output file prefix. The chromosome number will be appended to the output name.
 
-### Optional input
-**7**. `--covariates [COVAR]` Gene expression covariates in the same format as input to PLINK [--covar](https://www.cog-genomics.org/plink/1.9/input#covar).
+#### Optional input
+**7**. `--covariates [COVAR]` Gene expression covariates in the same format as input to PLINK [--covar](https://www.cog-genomics.org/plink/1.9/input#covar). Unless covariates are already regressed out of the phenotype, covariates should almost certainly be included.
 
-**8**. `--est-lasso-only` indicates to only estimate eQTL effect sizes using LASSO and expression cis-heritability using REML without estimating expression scores. Use this option if you plan on meta-analyzing expression scores across multiple tissues/conditions.
+**8**. `--est-lasso-only` indicates to only estimate eQTL effect sizes using LASSO and expression cis-heritability using REML. Expression scores will not be estimated, so `--geno-bfile` does not need to be specified in this case. Use this option if you plan on meta-analyzing expression scores across multiple tissues/conditions.
 
 **9**. `--tmp [TMP]` indicates the directory to store temporary files (including GRMs for REML computation and cis-region genotype files for each gene). By default, this is set to `/tmp` in the same directory as the MESC files. 
 
