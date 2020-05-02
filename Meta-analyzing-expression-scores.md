@@ -25,3 +25,6 @@ The following command should be used to meta-analyze expression scores across co
 
 #### Optional input
 **5**. `--genes [GENES]` is a file containing a list of genes to retain the analysis. One gene name per line. By default, all genes are retained.
+
+## Step 3: Estimate h2med
+See [Estimating h2med](https://github.com/douglasyao/mesc/wiki/Estimating-h2med).
