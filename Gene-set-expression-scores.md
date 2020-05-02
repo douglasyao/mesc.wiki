@@ -33,10 +33,10 @@ GO_REGULATION_OF_CELL_ACTIVATION	PTPN2	GSN	TICAM1	DUSP22 ...
 
 **4**. `--chr [CHR]` specifies the chromosome number.
 
-**4**. `--out [OUT]` specifies the output prefix. The chromosome number will be appended to the output name.
+**5**. `--out [OUT]` specifies the output prefix. The chromosome number will be appended to the output name.
 
 #### Optional input
-**5**. `--genes [GENES]` is a file containing a list of genes to retain the analysis. One gene name per line. By default, all genes are retained.
+**6**. `--genes [GENES]` is a file containing a list of genes to retain the analysis. One gene name per line. By default, all genes are retained.
 
 ## Step 3: Estimate h2med
 See [Estimating h2med](https://github.com/douglasyao/mesc/wiki/Estimating-h2med).
