@@ -32,7 +32,7 @@ The gene expression matrix must contain these columns. To specify these columns 
 
 **4**. `--geno-bfile [GENO_BFILE]` specifies the prefix for the genotype file containing samples that are ancestry-matched to the given GWAS of interest. We recommend using [1000 Genomes Phase 3](ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502) genotypes. This option is not required if `--est-lasso-only` is set.
 
-**5**. `--chr [CHR]` specifies the chromosome on which the input genotypes lie. 
+**5**. `--chr [CHR]` specifies which chromosome to compute expression scores for. 
 
 **6**. `--out [EXPSCORE_PREFIX]` specifies the output file prefix. The chromosome number will be appended to the output name.
 
