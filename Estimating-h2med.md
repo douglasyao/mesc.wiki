@@ -13,6 +13,14 @@ Example 2: `--exp-chr expscore_@_prefix` will read expscore_1_prefix[.expscore.g
 
 **3**. `--out [OUT]` specifies the output prefix. 
 
+#### Optional input
+**4**. `--ref-ld [REF_LD]` specifies LD scores to include in the analysis. By default, MESC will use LD scores computed from 1000 Genomes Phase 3 stratified over a modified version of the baselineLD model v2.0 (https://data.broadinstitute.org/alkesgroup/LDSCORE/). This is included in the `/data` folder. To specify LD scores split across 22 chromosomes, use `--ref-ld-chr [REF_LD_CHR]` instead.
+
+**5**. `--w-ld [W_LD]` specifies LD scores with sum r^2 taken over all SNPs included in the regression, used to weigh the regression. By default, MESC will use LD scores computed from 1000 Genomes Phase 3 (https://data.broadinstitute.org/alkesgroup/LDSCORE/). This is included in the `/data` folder. To specify LD scores split across 22 chromosomes, use `--w-ld-chr [W_LD_CHR]` instead.
+
+**6**. `--frqfile [FRQFILE]`. If specifying your own `--ref-ld` or `--ref-ld-chr`, then .frq files (indicating the MAF of all SNPs used to compute LD scores) must be supplied. By default, MESC will use .frq files computed from 1000 Genomes Phase 3. This is included in the `/data` folder. To specify .frq files split across 22 chromosomes, use `--frqfile-chr [FRQFILE_CHR]
+
+
 ## Output files
 `--h2med` will output the following two files:
 
