@@ -1,4 +1,6 @@
-Here, we describe how to estimate expression scores from either [individual-level gene expression data](#ind) or from [eQTL summary statistics](#sum). In the process, we will also estimate the expression cis-heritability of each gene (using GCTA for individual-level data and and LD score regression regression for eQTL summary statistics). If your expression panel contains fewer than 1000 samples, we advise estimating expression scores from individual-level data rather than eQTL summary statistics, as they will be less noisy.
+Here, we describe how to estimate expression scores from either [individual-level gene expression data](#ind) or from [eQTL summary statistics](#sum). In the process, we will also estimate the expression cis-heritability of each gene (using GCTA for individual-level data and and LD score regression for eQTL summary statistics). If your expression panel contains fewer than 1000 samples, we advise estimating expression scores from individual-level data rather than eQTL summary statistics, as they will be less noisy.
+
+Both LD score regression and GCTA are included in the repository. We use a modified version of GCTA `gcta_nr_robust` (coded by Po-Ru Loh) that is more stable for data sets with small sample sizes. This version of GCTA only works on Linux.
 
 ## <a id="ind"></a>Individual-level gene expression data
 
