@@ -39,7 +39,7 @@ The gene expression matrix must contain these columns. To specify these columns 
 #### Optional input
 **7**. `--covariates [COVAR]` Gene expression covariates in the same format as input to PLINK [--covar](https://www.cog-genomics.org/plink/1.9/input#covar). Unless covariates are already regressed out of the phenotype, covariates should almost certainly be included.
 
-**8**. `--est-lasso-only` indicates to only estimate eQTL effect sizes using LASSO and expression cis-heritability using REML. Expression scores will not be estimated, so `--geno-bfile` does not need to be specified in this case. Use this option if you plan on meta-analyzing expression scores across multiple tissues/conditions.
+**8**. `--est-lasso-only` indicates to only estimate eQTL effect sizes using LASSO and expression cis-heritability using REML. Expression scores will not be estimated, so `--geno-bfile` does not need to be specified in this case. Use this option if you plan on meta-analyzing expression scores across multiple tissues/conditions, or if you plan on performing gene set analyses.
 
 **9**. `--tmp [TMP]` indicates the directory to store temporary files (including GRMs for REML computation and cis-region genotype files for each gene). By default, this is set to `/tmp` in the same directory as the MESC files. 
 
