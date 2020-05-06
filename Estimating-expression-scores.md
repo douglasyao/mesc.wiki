@@ -32,7 +32,7 @@ The gene expression matrix must contain these columns. To specify these columns 
 
 **3**. `--exp-bfile [EXP_BFILE]` specifies the prefix for the genotype file for the expression samples in PLINK .bed/.bim/.fam format. PLINK will append .bed/.bim/.fam to the file prefix. The sample names in the .fam file must match the sample names in the column header of the gene expression matrix. 
 
-**4**. `--geno-bfile [GENO_BFILE]` specifies the prefix for the genotype file containing samples that are ancestry-matched to the given GWAS of interest. We recommend using [1000 Genomes Phase 3](ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502) genotypes. This option is not required if `--est-lasso-only` is set.
+**4**. `--geno-bfile [GENO_BFILE]` specifies the prefix for the genotype file containing samples that are ancestry-matched to the given GWAS of interest. We recommend using [1000 Genomes Phase 3](ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502) genotypes. 
 
 **5**. `--chr [CHR]` specifies which chromosome to compute expression scores for. 
 
@@ -41,7 +41,7 @@ The gene expression matrix must contain these columns. To specify these columns 
 #### Optional input
 **7**. `--covariates [COVAR]` Gene expression covariates in the same format as input to PLINK [--covar](https://www.cog-genomics.org/plink/1.9/input#covar). Unless covariates are already regressed out of the phenotype, covariates should almost certainly be included.
 
-**8**. `--est-lasso-only` indicates to only estimate eQTL effect sizes using LASSO and expression cis-heritability using REML. Expression scores will not be estimated, so `--geno-bfile` does not need to be specified in this case. Use this option if you plan on meta-analyzing expression scores across multiple tissues/conditions, or if you plan on performing gene set analyses.
+**8**. `--est-lasso-only` indicates to only estimate eQTL effect sizes using LASSO and expression cis-heritability using REML. Expression scores will not be estimated. Use this option if you plan on meta-analyzing expression scores across multiple tissues/conditions, or if you plan on performing gene set analyses.
 
 **9**. `--tmp [TMP]` indicates the directory to store temporary files (including GRMs for REML computation and cis-region genotype files for each gene). By default, this is set to `/tmp` in the same directory as the MESC files. 
 
