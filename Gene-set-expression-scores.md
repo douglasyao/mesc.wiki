@@ -6,9 +6,9 @@ At the moment, this analysis is only available for individual-level genotypes an
 
 The following command should be used to estimate eQTL effect sizes: 
 
-`./run_mesc.py --compute-expscore-indiv --plink-path [PLINK_PATH] --expression-matrix [EXP_MAT] --columns [COLUMNS] --exp-bfile [EXP_BFILE] --chr [CHR] --out [OUTPUT_PREFIX] --est-lasso-only`
+`./run_mesc.py --compute-expscore-indiv --plink-path [PLINK_PATH] --expression-matrix [EXP_MAT] --columns [COLUMNS] --exp-bfile [EXP_BFILE] --geno-bfile [GENO_BFILE] --chr [CHR] --out [OUTPUT_PREFIX] --est-lasso-only`
 
-This is the exact same command as used in [Estimating expression scores](https://github.com/douglasyao/mesc/wiki/Estimating-expression-scores), so see that link for a description of all arguments. The only difference is that we set the flag `--est-lasso-only` because we do not need to estimate expression scores, only eQTL effect sizes using LASSO. As a result, we also do not need to specify the `--geno-bfile` file. 
+This is the exact same command as used in [Estimating expression scores](https://github.com/douglasyao/mesc/wiki/Estimating-expression-scores), so see that link for a description of all arguments. The only difference is that we set the flag `--est-lasso-only` because we do not need to estimate expression scores, only eQTL effect sizes using LASSO. 
 
 If the user wishes to meta-analyze gene set expression scores over multiple tissues, then the above command should be run for each individual tissue/condition.
 
