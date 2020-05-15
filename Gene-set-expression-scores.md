@@ -38,6 +38,8 @@ GO_REGULATION_OF_CELL_ACTIVATION	PTPN2	GSN	TICAM1	DUSP22 ...
 #### Optional input
 **6**. `--genes [GENES]` is a file containing a list of genes to retain the analysis. One gene name per line. By default, all genes are retained.
 
+**7**. `--batch-size [BATCH_SIZE]` indicates to analyze gene sets in batches of input size. Useful to save memory if many gene sets are present.
+
 ## Step 3: Estimate h2med
 See [Estimating h2med](https://github.com/douglasyao/mesc/wiki/Estimating-h2med).
 
