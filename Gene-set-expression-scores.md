@@ -16,7 +16,7 @@ If the user wishes to meta-analyze gene set expression scores over multiple tiss
 
 The following command should be used to estimate gene set expression scores from the files generated in the previous step:
 
-`./gene_set_analysis --input-prefix [INPUT_PREFIX] --gene-sets [GENE_SETS] --bfile [BFILE] --chr [CHR]  --out [OUT]`
+`./gene_set_analysis.py --input-prefix [INPUT_PREFIX] --gene-sets [GENE_SETS] --bfile [BFILE] --chr [CHR]  --out [OUT]`
 
 ### Required input
 **1**. `--input-prefix [INPUT_PREFIX]` specifies the output prefix used in the previous step. If meta-analyzing over multiple tissues, then `--input-prefix-meta [INPUT_PREFIX_META]` should be specified instead, which points to a file containing a list of output prefixes from the previous step. One prefix per line. These prefixes represent the conditions that we aim to meta-analyze over. 
