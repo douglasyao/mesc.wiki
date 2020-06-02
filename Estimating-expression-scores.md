@@ -2,6 +2,8 @@ Here, we describe how to estimate expression scores from either [individual-leve
 
 Both LD score regression and GCTA are included in the repository. We use a modified version of GCTA `gcta_nr_robust` (coded by Po-Ru Loh) that is more stable for data sets with small sample sizes. This version of GCTA only works on Linux.
 
+We provide expression scores computed from GTEx v8 (see [here](https://github.com/douglasyao/mesc/wiki/Download-GTEx-v8-expression-scores) to download). 
+
 ## <a id="ind"></a>Individual-level gene expression data
 
 The following command should be used to estimate expression scores from individual-level gene expression data:
