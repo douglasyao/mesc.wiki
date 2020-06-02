@@ -1,4 +1,4 @@
-We provide expression scores computed from each tissue from the GTEx Consortium v8, as well as expression scores meta-analyzed over all tissues. As we observed the highest h2med estimates using the all-tissue meta-analyzed expression scores in our analyses (regardless of the GWAS trait etiology), we recommend using all-tissue expression scores to estimate h2med, though we also provide individual-tissue expression scores here.
+We provide expression scores computed from each tissue from the GTEx Consortium v8, as well as expression scores meta-analyzed over all tissues. As we observed the highest h2med estimates using the all-tissue meta-analyzed expression scores in our analyses (regardless of disease etiology), we recommend using all-tissue expression scores to estimate h2med, though we also provide individual-tissue expression scores here.
 
 ### All tissues  
 [Download all-tissue expression scores](http://gusevlab.org/projects/MESC/All_Tissues.tar.gz)  
