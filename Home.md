@@ -1,5 +1,5 @@
 Welcome to the MESC wiki. MESC is a tool to estimate disease heritability mediated by assayed gene expression levels (or h2med). MESC involves two steps: 
-1. [Estimation of expression scores](https://github.com/douglasyao/mesc/wiki/Estimating-expression-scores). This can be done from individual genotypes and expression data (recommended for small expression panel sample sizes <1000) or alternatively from eQTL summary statistics. 
+1. [Estimation of expression scores](https://github.com/douglasyao/mesc/wiki/Estimating-expression-scores). This can be done from individual genotypes and expression data (recommended for small expression panel sample sizes <1000) or alternatively from eQTL summary statistics. We provide expression scores computed from all GTEx v8 samples (download [here](https://github.com/douglasyao/mesc/wiki/Download-GTEx-v8-expression-scores)).
 
 * Expression scores can be meta-analyzed over multiple tissues/conditions. See [Meta-analyzing expression scores](https://github.com/douglasyao/mesc/wiki/Meta-analyzing-expression-scores).
 
