@@ -7,3 +7,5 @@ Welcome to the MESC wiki. MESC is a tool to estimate disease heritability mediat
 
 2. [Estimation of h2med](https://github.com/douglasyao/mesc/wiki/Estimating-h2med). This requires as input the expression scores computed from the previous step, LD scores, and GWAS summary statistics. 
 
+At the moment, MESC is only compatible with Python 2. 
+
