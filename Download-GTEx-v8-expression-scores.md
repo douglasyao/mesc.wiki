@@ -4,7 +4,7 @@ We provide expression scores computed from each tissue from the GTEx Consortium 
 [Download all-tissue expression scores](http://gusevlab.org/projects/MESC/All_Tissues.tar.gz)  
 
 ### All tissues (gene sets)
-We include expression scores computed across all tissues for a set of 1600 gene sets analyzed in Yao et al. 2020 Nature Genetics.
+We include expression scores computed across all tissues for 1600 gene sets analyzed in Yao et al. 2020 Nature Genetics.  
 [Download all-tissue gene set expression scores](http://gusevlab.org/projects/MESC/All_Tissues_Gene_Sets.tar.gz)
 
 ### Individual tissues
