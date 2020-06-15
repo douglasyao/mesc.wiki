@@ -3,7 +3,12 @@ We provide expression scores computed from each tissue from the GTEx Consortium 
 ### All tissues  
 [Download all-tissue expression scores](http://gusevlab.org/projects/MESC/All_Tissues.tar.gz)  
 
-### Individual tissues  
+### All tissues (gene sets)
+We include expression scores computed across all tissues for a set of 1600 gene sets analyzed in Yao et al. 2020 Nature Genetics.
+[Download all-tissue gene set expression scores](http://gusevlab.org/projects/MESC/All_Tissues_Gene_Sets.tar.gz)
+
+### Individual tissues
+[Manifest for all files](http://gusevlab.org/projects/MESC/manifest.txt)  
 [Download adipose (subcutaneous) expression scores](http://gusevlab.org/projects/MESC/Adipose_Subcutaneous.tar.gz)  
 [Download adipose (visceral omentum) expression scores](http://gusevlab.org/projects/MESC/Adipose_Visceral_Omentum.tar.gz)  
 [Download adrenal gland expression scores](http://gusevlab.org/projects/MESC/Adrenal_Gland.tar.gz)  
