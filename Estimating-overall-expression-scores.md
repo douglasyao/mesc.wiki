@@ -13,7 +13,7 @@ The following command should be used to estimate expression scores from individu
 **Note**: This command will only estimate expression scores for one chromosome at a time, so it must be run for each chromosome separately.  
 
 ### Required input 
-**1**. `--plink-path [PLINK_PATH]` specifies the path to the [PLINK](www.cog-genomics.org/plink/) executable.
+**1**. `--plink-path [PLINK_PATH]` specifies the path to the [PLINK](http://www.cog-genomics.org/plink/) executable.
 
 **2**. `--expression-matrix [EXP_MAT]` specifies the whitespace-delimited gene-by-sample expression matrix. An example is shown below: 
 
@@ -41,7 +41,7 @@ The gene expression matrix must contain these columns. To specify these columns 
 **6**. `--out [EXPSCORE_PREFIX]` specifies the output file prefix. The chromosome number will be appended to the output name.
 
 #### Optional input
-**7**. `--covariates [COVAR]` Gene expression covariates in the same format as input to PLINK [--covar](www.cog-genomics.org/plink/1.9/input#covar). Unless covariates are already regressed out of the phenotype, covariates should almost certainly be included.
+**7**. `--covariates [COVAR]` Gene expression covariates in the same format as input to PLINK [--covar](http://www.cog-genomics.org/plink/1.9/input#covar). Unless covariates are already regressed out of the phenotype, covariates should almost certainly be included.
 
 **8**. `--est-lasso-only` indicates to only estimate eQTL effect sizes using LASSO and expression cis-heritability using REML. Expression scores will not be estimated. Use this option if you plan on meta-analyzing expression scores across multiple tissues/conditions, or if you plan on performing gene set analyses.
 
