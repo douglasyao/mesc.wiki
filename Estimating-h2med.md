@@ -2,6 +2,8 @@ Here, we describe how to estimate expression-mediated heritability (h2med) from 
 
 `./run_mesc.py --h2med [SUMSTAT_FILE] --exp [EXPSCORE_PREFIX] --out [OUT]`
 
+**Important**: This analysis should be run using _all_ GWAS summary statistics (including SNPs that are non-significant). If you run this analysis using only genome-wide significant GWAS summary statistics, the output will be meaningless.
+
 ### Required input 
 **1**. `--h2med [SUMSTAT_FILE]` specifies the GWAS summary statistic file in [.sumstats](https://github.com/bulik/ldsc/wiki/Summary-Statistics-File-Format) file format. We recommend using the `munge_sumstats.py` script (part of [LD Score Regression](https://github.com/bulik/ldsc)) to convert summary statistics to this format.
 
