@@ -1,11 +1,17 @@
 Welcome to the MESC wiki. MESC is a tool to estimate disease heritability mediated by assayed gene expression levels (or h2med). MESC involves two steps: 
-1. [Estimation of expression scores](https://github.com/douglasyao/mesc/wiki/Estimating-expression-scores). This can be done from individual genotypes and expression data (recommended for small expression panel sample sizes <1000) or alternatively from eQTL summary statistics. We provide expression scores computed from all GTEx v8 samples (download [here](https://github.com/douglasyao/mesc/wiki/Download-GTEx-v8-expression-scores)).
 
-* Expression scores can be meta-analyzed over multiple tissues/conditions. See [Meta-analyzing expression scores](https://github.com/douglasyao/mesc/wiki/Meta-analyzing-expression-scores).
+**1**. Estimation of expression scores. This can be done from individual genotypes and expression data (recommended for small expression panel sample sizes <1000) or alternatively from eQTL summary statistics. There are three types of expression scores you might be interested in estimating:
 
-* Expression scores can be computed for individual gene sets, enabling gene set enrichment analysis. See [Gene set expression scores](https://github.com/douglasyao/mesc/wiki/Gene-set-expression-scores).
+* [Estimation of overall expression scores](https://github.com/douglasyao/mesc/wiki/Estimating-expression-scores). Select this option if you would like to estimate total heritability mediated by gene expression levels in a single tissue/condition.
 
-2. [Estimation of h2med](https://github.com/douglasyao/mesc/wiki/Estimating-h2med). This requires as input the expression scores computed from the previous step, LD scores, and GWAS summary statistics. 
+* [Estimation of overall expression scores meta-analyzed across conditions](https://github.com/douglasyao/mesc/wiki/Meta-analyzing-expression-scores). Select this option if you would like to estimate total heritability mediated by gene expression levels meta-analyzed across multiple tissues/conditions. Mediated heritability estimates tend to be downwardly biased with small expression panel sample sizes (<500 samples), so this option can ameliorate sample-size dependent downward biases if noise across tissues/conditions is mostly independent. 
+
+* [Estimation of gene set expression scores](https://github.com/douglasyao/mesc/wiki/Gene-set-expression-scores). Select this option if you would like to estimate h2med enrichment of individual gene sets, enabling gene set enrichment analysis for complex traits. Gene set expression scores can be computed within a single tissue/condition or meta-analyzed across multiple tissues/conditions as above.
+
+We provide expression scores computed from all GTEx v8 samples (download [here](https://github.com/douglasyao/mesc/wiki/Download-GTEx-v8-expression-scores)).
+
+
+**2**. [Estimation of h2med](https://github.com/douglasyao/mesc/wiki/Estimating-h2med). This requires as input the expression scores computed from the previous step, LD scores, and GWAS summary statistics. 
 
 At the moment, MESC is only compatible with Python 2. 
 
