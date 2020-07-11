@@ -51,6 +51,8 @@ The gene expression matrix must contain these columns. To specify these columns 
 
 ## <a id="sum"></a>eQTL summary statistics
 
+**Important**: This analysis should be performed with _all_ cis-eQTL summary statistics (including those that are non-significant). If you run this analysis using only significant cis-eQTL summary statistics, the output will be meaningless. 
+
 The following command should be used to estimate expression scores from eQTL summary statistics:
 
 `./run_mesc.py --compute-expscore-sumstat --eqtl-sumstat [EQTL_SUMSTAT] --columns [COLUMNS] --out [EXPSCORE_PREFIX] `
