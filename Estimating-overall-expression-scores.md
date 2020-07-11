@@ -34,7 +34,7 @@ The gene expression matrix must contain these columns. To specify these columns 
 
 **3**. `--exp-bfile [EXP_BFILE]` specifies the prefix for the genotype file for the expression samples in PLINK .bed/.bim/.fam format. PLINK will append .bed/.bim/.fam to the file prefix. The sample names in the .fam file must match the sample names in the column header of the gene expression matrix. 
 
-**4**. `--geno-bfile [GENO_BFILE]` specifies the prefix for the genotype file containing samples that are ancestry-matched to the given GWAS of interest. We recommend using [1000 Genomes Phase 3](ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502) genotypes. 
+**4**. `--geno-bfile [GENO_BFILE]` specifies the prefix for the genotype file containing samples that are ancestry-matched to the given GWAS of interest in PLINK .bed/.bim/.fam format. PLINK will append .bed/.bim/.fam to the file prefix. We recommend using [1000 Genomes Phase 3](ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502) genotypes. 
 
 **5**. `--chr [CHR]` specifies which chromosome to compute expression scores for. 
 
