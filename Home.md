@@ -11,7 +11,7 @@ Welcome to the MESC wiki. MESC is a tool to estimate disease heritability mediat
 We provide expression scores computed from all GTEx v8 samples (download [here](https://github.com/douglasyao/mesc/wiki/Download-GTEx-v8-expression-scores)).
 
 
-**2**. [**Estimation of h2med**](https://github.com/douglasyao/mesc/wiki/Estimating-h2med). This requires as input the expression scores computed from the previous step, LD scores, and GWAS summary statistics. 
+**2**. [**Estimation of h2med**](https://github.com/douglasyao/mesc/wiki/Estimating-h2med). This requires as input the expression scores computed from the previous step, LD scores (provided in the Github repository), and GWAS summary statistics. 
 
 At the moment, MESC is only compatible with Python 2. 
 
