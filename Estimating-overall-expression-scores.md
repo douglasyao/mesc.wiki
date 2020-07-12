@@ -4,7 +4,7 @@ Both LD score regression and GCTA are included in the repository. We use a modif
 
 We provide expression scores computed from GTEx v8 (see [here](https://github.com/douglasyao/mesc/wiki/Download-GTEx-v8-expression-scores) to download). 
 
-## <a id="ind"></a>Individual-level gene expression data
+# <a id="ind"></a>Individual-level gene expression data
 
 The following command should be used to estimate expression scores from individual-level gene expression data:
 
@@ -49,7 +49,7 @@ The gene expression matrix must contain these columns. To specify these columns 
 
 **10**. `--keep [KEEP]` specifies a file with SNP names to include in expression score estimations (one SNP per line). By default, we retain all Hapmap3 SNPs.
 
-## <a id="sum"></a>eQTL summary statistics
+# <a id="sum"></a>eQTL summary statistics
 
 **Important**: This analysis should be performed with _all_ cis-eQTL summary statistics (including those that are non-significant). If you run this analysis using only significant cis-eQTL summary statistics, the output will be meaningless. 
 
