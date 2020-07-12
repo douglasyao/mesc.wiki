@@ -1,6 +1,12 @@
-Here, we describe how to estimate expression scores for individual gene sets. These expression scores can then be used to compute h2med enrichment for the corresponding gene sets, which can be used to prioritize disease-relevant gene sets. This page also describes how to meta-analyze gene set expression scores over multiple tissues/conditions.
+Here, we describe how to estimate expression scores for individual gene sets. These expression scores can then be used to compute h2med enrichment for the corresponding gene sets, which can be used to prioritize disease-relevant gene sets. Gene set expression scores can be computed from [individual-level gene expression data](#ind) or from [eQTL summary statistics](#sum). 
 
-At the moment, this analysis is only available for individual-level genotypes and expression data (and not eQTL summary statistics). We do not recommend running this analysis with gene set with fewer than 200 genes, as this will result in very large standard errors. We also recommend only estimating gene set h2med enrichment for diseases with significantly nonzero total h2med, as h2med enrichment estimates are meaningless if h2med is 0. 
+This page also describes how to meta-analyze gene set expression scores over multiple tissues/conditions from individual-level gene expression data. If you would like to meta-analyze gene set expression scores over multiple tissues/conditions from eQTL summary statistics, please separately meta-analyze eQTL summary statistics (using e.g. inverse variance weighting or your choice of meta-analysis procedure), then compute gene set expression scores from this set of meta-analyzed eQTL summary statistics as if they come from a single tissue/condition.
+
+**Important**: We do not recommend running this analysis with gene set with fewer than 200 genes, as this will result in very large standard errors. Also, before running this analysis, please check that your disease of interest has significantly nonzero total h2med, otherwise h2med enrichment estimates will be meaningless.
+
+# <a id="ind"></a>Individual-level gene expression data
+
+Here, we describe how to estimate expression scores from individual-level gene expression data, as well as how to meta-analyze these expression scores over multiple tissues/conditions.
 
 ## Step 1. Estimate eQTL effect sizes
 
@@ -8,7 +14,7 @@ The following command should be used to estimate eQTL effect sizes:
 
 `./run_mesc.py --compute-expscore-indiv --plink-path [PLINK_PATH] --expression-matrix [EXP_MAT] --columns [COLUMNS] --exp-bfile [EXP_BFILE] --geno-bfile [GENO_BFILE] --chr [CHR] --out [OUTPUT_PREFIX] --est-lasso-only`
 
-This is the exact same command as used in [Estimation of overall expression scores](https://github.com/douglasyao/mesc/wiki/Estimating-overall-expression-scores), so see that link for a description of all arguments. The only difference is that we set the flag `--est-lasso-only` because we do not need to estimate expression scores, only eQTL effect sizes using LASSO. 
+This is the exact same command as used in [Estimation of overall expression scores](https://github.com/douglasyao/mesc/wiki/Estimating-overall-expression-scores), so see that link for a description of all arguments. The only difference is that we set the flag `--est-lasso-only` because we do not need to estimate expression scores for individual tissues/conditions, only eQTL effect sizes using LASSO.
 
 If the user wishes to meta-analyze gene set expression scores over multiple tissues, then the above command should be run for each individual tissue/condition.
 
@@ -40,9 +46,19 @@ GO_REGULATION_OF_CELL_ACTIVATION	PTPN2	GSN	TICAM1	DUSP22 ...
 
 **7**. `--batch-size [BATCH_SIZE]` indicates to analyze gene sets in batches of input size. Useful to save memory if many gene sets are present.
 
-## Step 3: Estimate h2med
-See [Estimating h2med](https://github.com/douglasyao/mesc/wiki/Estimating-h2med).
+# <a id="sum"></a>eQTL summary statistics
 
+The following command should be used to estimate gene set expression scores from eQTL summary statistics: 
+
+`./run_mesc.py --compute-expscore-sumstat --eqtl-sumstat [EQTL_SUMSTAT] --columns [COLUMNS] --gene-sets [GENE_SETS] --out [EXPSCORE_PREFIX] `
+
+This is the exact same command as used in [Estimation of overall expression scores](https://github.com/douglasyao/mesc/wiki/Estimating-overall-expression-scores), so see that link for a description of all arguments. The only difference here is that we specify an additional argument `--gene-sets [GENE_SETS]` containing gene sets. One gene set per line. The first column is the gene set name, while the remaining columns are gene names. For example:
+
+```
+GO_POSITIVE_REGULATION_OF_KINASE_ACTIVITY	ABL1	LRP8	PSEN1	TGFB3 ...
+GO_NEURON_DEVELOPMENT	IGSF9	TSPO	LINGO4	KERA ...
+GO_REGULATION_OF_CELL_ACTIVATION	PTPN2	GSN	TICAM1	DUSP22 ...
+```
 
 
 
