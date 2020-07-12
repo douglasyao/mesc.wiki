@@ -1,4 +1,6 @@
-Here, we describe how to meta-analyze expression scores across multiple tissues/conditions. At the moment, this option is only available for individual-level genotypes and expression values. If you would like to meta-analyze expression scores computed from eQTL summary statistics, please separately meta-analyze eQTL summary statistics (using e.g. inverse variance weighting or your choice of meta-analysis procedure), then [compute expression scores](https://github.com/douglasyao/mesc/wiki/Estimating-expression-scores) from these meta-analyzed eQTL summary statistics as if they come from a single condition.
+Here, we describe how to meta-analyze expression scores across multiple tissues/conditions. 
+
+At the moment, this option is only available for individual-level genotypes and expression values. If you would like to meta-analyze expression scores computed from eQTL summary statistics, please separately meta-analyze eQTL summary statistics (using e.g. inverse variance weighting or your choice of meta-analysis procedure), then [compute expression scores](https://github.com/douglasyao/mesc/wiki/Estimating-overall-expression-scores) from these meta-analyzed eQTL summary statistics as if they come from a single tissue/condition.
 
 ## Step 1: Estimate eQTL effect sizes in each individual condition
 
