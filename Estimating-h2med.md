@@ -1,4 +1,4 @@
-Here, we describe how to estimate expression-mediated heritability (h2med) from expression scores (estimated in the [previous step](https://github.com/douglasyao/mesc/wiki/Estimating-expression-scores)) and GWAS summary statistics. The following command should be used to estimate h2med:
+Here, we describe how to estimate expression-mediated heritability (h2med) from expression scores (estimated in the [previous step](https://github.com/douglasyao/mesc/wiki/Estimating-overall-expression-scores)) and GWAS summary statistics. The following command should be used to estimate h2med:
 
 `./run_mesc.py --h2med [SUMSTAT_FILE] --exp [EXPSCORE_PREFIX] --out [OUT]`
 
