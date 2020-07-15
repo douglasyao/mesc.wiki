@@ -2,7 +2,7 @@ Here, we describe how to estimate expression scores from a single tissue/conditi
 
 Both LD score regression and GCTA are included in the repository. We use a modified version of GCTA `gcta_nr_robust` (coded by Po-Ru Loh) that is more stable for data sets with small sample sizes. This version of GCTA only works on Linux.
 
-We provide expression scores computed from GTEx v8 and eQTLGen (see [here](https://github.com/douglasyao/mesc/wiki/Download-GTEx-v8-expression-scores) to download). 
+We provide expression scores computed from GTEx v8 and eQTLGen (see [here](https://github.com/douglasyao/mesc/wiki/Download-expression-scores) to download). 
 
 If you would like to compute expression scores meta-analyzed over multiple tissues/conditions, see [here](https://github.com/douglasyao/mesc/wiki/Estimating-overall-expression-scores-meta-analyzed-across-conditions).
 
