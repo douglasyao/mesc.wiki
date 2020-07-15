@@ -8,7 +8,7 @@ Welcome to the MESC wiki. MESC is a tool to estimate disease heritability mediat
 
 * [Estimation of gene set expression scores](https://github.com/douglasyao/mesc/wiki/Estimating-gene-set-expression-scores). Select this option if you would like to estimate h2med enrichment of individual gene sets, enabling gene set enrichment analysis for complex traits. Gene set expression scores can be computed within a single tissue/condition or meta-analyzed across multiple tissues/conditions as above.
 
-We provide expression scores computed from all GTEx v8 (https://gtexportal.org/home/) and eQTLGen samples (https://www.eqtlgen.org/) (download [here](https://github.com/douglasyao/mesc/wiki/Download-GTEx-v8-expression-scores)).
+We provide expression scores computed from all GTEx v8 (https://gtexportal.org/home/) and eQTLGen samples (https://www.eqtlgen.org/) (download [here](https://github.com/douglasyao/mesc/wiki/Download-expression-scores)).
 
 
 **2**. [**Estimation of h2med**](https://github.com/douglasyao/mesc/wiki/Estimating-h2med). This requires as input the expression scores computed from the previous step, LD scores (provided in the Github repository), and GWAS summary statistics. 
