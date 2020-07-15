@@ -4,10 +4,10 @@ We also provide expression scores computed for 1600 gene sets analyzed in Yao et
 
 For GTEx expression scores, we recommend using all-tissue expression scores to estimate h2med, since we observed higher estimates of h2med from all-tissue expression scores than individual-tissue expression in our analyses (regardless of disease etiology).
 
-### GTEx all-tissue
+### GTEx v8 all-tissue
 [Download GTEx all-tissue expression scores](http://gusevlab.org/projects/MESC/All_Tissues.tar.gz)  
 
-### GTEx all-tissue (gene sets)
+### GTEx v8 all-tissue (gene sets)
 [Download GTEx all-tissue gene set expression scores](http://gusevlab.org/projects/MESC/All_Tissues_Gene_Sets.tar.gz)
 
 ### eQTLGen whole blood
@@ -16,7 +16,7 @@ For GTEx expression scores, we recommend using all-tissue expression scores to e
 ### eQTLGen whole blood (gene sets)
 [Download eQTLGen whole blood gene set expression scores](http://gusevlab.org/projects/MESC/eQTLGen_genesets.tar.gz)
 
-### GTEx individual tissues
+### GTEx v8 individual tissues
 [Manifest for all files](http://gusevlab.org/projects/MESC/manifest.txt)  
 [Download GTEx adipose (subcutaneous) expression scores](http://gusevlab.org/projects/MESC/Adipose_Subcutaneous.tar.gz)  
 [Download GTEx adipose (visceral omentum) expression scores](http://gusevlab.org/projects/MESC/Adipose_Visceral_Omentum.tar.gz)  
