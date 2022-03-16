@@ -1,4 +1,4 @@
-Welcome to the MESC wiki. MESC is a tool to estimate disease heritability mediated by assayed gene expression levels (or h2med). MESC involves two steps: 
+Welcome to the MESC wiki. MESC is a tool to estimate disease heritability mediated by assayed gene expression levels (or h2med). **At the moment, MESC is only compatible with Python 2 and must be run on linux**. MESC involves two steps: 
 
 **1. Estimation of expression scores.** This can be done from individual genotypes and expression data (recommended for small expression panel sample sizes <1000) or alternatively from eQTL summary statistics. There are three types of expression scores you might be interested in estimating:
 
@@ -12,6 +12,5 @@ We provide expression scores computed from all GTEx v8 (https://gtexportal.org/h
 
 
 **2**. [**Estimation of h2med**](https://github.com/douglasyao/mesc/wiki/Estimating-h2med). This requires as input the expression scores computed from the previous step, LD scores (provided in the Github repository), and GWAS summary statistics. 
-
-At the moment, MESC is only compatible with Python 2. 
+ 
 
